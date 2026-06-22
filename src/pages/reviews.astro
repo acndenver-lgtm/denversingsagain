@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout
+  title="Reviews & Testimonials — DenverSings | What Audiences Say"
+  description="Read what audiences, venue managers, and event planners say about DenverSings — Southwest Florida's Vocal Chameleon. Real testimonials from real events."
+  ogImage="/og-reviews.jpg"
+  canonicalUrl="/reviews"
+>
+  <Navbar />
+
+  <section style="padding:12rem 0 6rem; background:linear-gradient(160deg, #060d14 0%, #0a1520 100%); position:relative;">
+    <div class="container" style="text-align:center;">
+      <p class="eyebrow">Testimonials</p>
+      <div class="gold-line gold-line--center"></div>
+      <h1 class="display" style="font-size:clamp(2.5rem,5vw,4.5rem); color:#e8dfc8; margin-bottom:1rem;">What People Say</h1>
+      <p style="font-family:'Cormorant Garamond',serif; font-size:1.3rem; font-style:italic; color:rgba(232,223,200,0.55); max-width:600px; margin:0 auto;">Real reactions from real audiences, venues, and event planners across Southwest Florida.</p>
+    </div>
+  </section>
+
+  <section style="padding:6rem 0 10rem; background:#0a1520;">
+    <div class="container">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:2rem;">
+        {[
+          { text: "I've never seen anything like it. He went from a deep Fats Domino groove straight into Don't Stop Believin' and hit every note. The crowd lost their minds.", author: "Live Audience Member", location: "Cape Coral, FL" },
+          { text: "We hired Denver for our corporate holiday event and he absolutely delivered. Professional, polished, and the most memorable entertainment we've ever had at a company event.", author: "Corporate Event Planner", location: "Fort Myers, FL" },
+          { text: "He covered Africa by Toto and then went right into Rush. I didn't think one person could do that. He made it look completely effortless.", author: "Venue Manager", location: "Southwest Florida" },
+          { text: "Denver performed at our wedding reception and it was the highlight of the night. He read the room perfectly and had everyone on the dance floor.", author: "Wedding Client", location: "Cape Coral, FL" },
+          { text: "I've booked a lot of entertainment for our restaurant over the years. Denver is in a different league. The vocal range alone is worth the price.", author: "Restaurant Owner", location: "Fort Myers, FL" },
+          { text: "He did a Fats Domino song and I thought, okay, that's his thing. Then he went into a Journey song and hit every high note perfectly. I was stunned.", author: "Live Audience Member", location: "SWFL" },
+          { text: "Our guests are still talking about it three months later. That's the mark of a truly exceptional performer.", author: "Private Party Host", location: "Naples, FL" },
+          { text: "Professional from start to finish. Showed up early, set up quietly, and then absolutely owned the stage. Exactly what you want from a live entertainer.", author: "Event Coordinator", location: "Southwest Florida" },
+          { text: "The voice samples at the end of his promo video don't do it justice. You have to hear it live to understand what he can do.", author: "Venue Booker", location: "Cape Coral, FL" },
+        ].map(q => (
+          <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(201,153,58,0.18); padding:2.5rem; position:relative;">
+            <div style="font-family:'Playfair Display',serif; font-size:5rem; color:#c9993a; opacity:0.2; position:absolute; top:0.5rem; left:1.5rem; line-height:1;">"</div>
+            <p style="font-family:'Cormorant Garamond',serif; font-size:1.05rem; font-style:italic; color:#e8dfc8; line-height:1.8; margin-bottom:1.5rem;">{q.text}</p>
+            <div>
+              <p style="font-size:0.75rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:#e8b84b;">— {q.author}</p>
+              <p style="font-size:0.72rem; color:rgba(232,223,200,0.4); margin-top:0.2rem;">{q.location}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div style="text-align:center; margin-top:6rem;">
+        <p style="font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-style:italic; color:rgba(232,223,200,0.55); margin-bottom:2rem;">Ready to experience it for yourself?</p>
+        <a href="/#booking" class="btn-primary">Book DenverSings</a>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</BaseLayout>

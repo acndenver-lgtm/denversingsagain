@@ -1,0 +1,11 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "framework": "astro",
+  "functions": {
+    "api/booking.js": {
+      "memory": 128,
+      "maxDuration": 10
+    }
+  }
+}

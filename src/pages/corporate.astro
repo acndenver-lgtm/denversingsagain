@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout
+  title="Corporate Entertainment — DenverSings | Live Vocalist for Corporate Events SWFL"
+  description="DenverSings delivers world-class live vocal entertainment for corporate events, galas, product launches, and company parties in Southwest Florida. Professional, polished, and unforgettable."
+  ogImage="/og-corporate.jpg"
+  canonicalUrl="/corporate"
+>
+  <Navbar />
+
+  <section style="padding:12rem 0 8rem; background:linear-gradient(160deg, #060d14 0%, #0d2233 50%, #060d14 100%); position:relative; overflow:hidden;">
+    <div style="position:absolute; inset:0; background:radial-gradient(ellipse 60% 60% at 70% 40%, rgba(14,77,92,0.4) 0%, transparent 70%);"></div>
+    <div class="container" style="position:relative; z-index:1;">
+      <p class="eyebrow">Corporate Entertainment</p>
+      <div class="gold-line" style="margin:1rem 0 1.5rem;"></div>
+      <h1 class="display" style="font-size:clamp(2.5rem,5vw,4.5rem); color:#e8dfc8; margin-bottom:1.5rem; max-width:700px;">Live Entertainment That Elevates Your Corporate Event</h1>
+      <p style="font-family:'Cormorant Garamond',serif; font-size:1.3rem; font-style:italic; color:rgba(232,223,200,0.55); line-height:1.8; max-width:600px; margin-bottom:3rem;">From intimate executive dinners to 500-person galas — DenverSings delivers a live vocal performance that your guests will be talking about long after the event ends.</p>
+      <a href="/#booking" class="btn-primary">Check Availability</a>
+    </div>
+  </section>
+
+  <section style="padding:8rem 0; background:#0a1520;">
+    <div style="position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg, transparent, #c9993a, transparent);"></div>
+    <div class="container">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:2rem; margin-bottom:6rem;">
+        {[
+          { icon: "🎤", title: "Company Galas & Holiday Parties", desc: "Transform your annual gala or holiday party into a genuine entertainment event. DenverSings commands the room and keeps energy high from the first song to the last." },
+          { icon: "🏆", title: "Awards Ceremonies", desc: "Live vocal entertainment between award presentations elevates the prestige of your ceremony and keeps the audience engaged throughout." },
+          { icon: "🚀", title: "Product Launches", desc: "A live performance creates an emotional connection to your brand launch that no DJ or playlist can replicate. Make the moment memorable." },
+          { icon: "🤝", title: "Client Entertainment", desc: "Impress your most important clients with a premium live entertainment experience. DenverSings brings a level of sophistication that reflects well on your brand." },
+          { icon: "🎓", title: "Conferences & Conventions", desc: "Energize your conference attendees with live entertainment during receptions, dinners, and networking events. A proven crowd-pleaser for any industry." },
+          { icon: "🌟", title: "Executive Retreats", desc: "Intimate performances for smaller executive gatherings. Personalized set lists, professional presentation, and the kind of vocal range that leaves an impression." },
+        ].map(item => (
+          <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(201,153,58,0.18); padding:2.5rem; border-top:3px solid #c9993a;">
+            <div style="font-size:2rem; margin-bottom:1rem;">{item.icon}</div>
+            <h3 style="font-family:'Playfair Display',serif; font-size:1.3rem; color:#e8dfc8; margin-bottom:0.8rem;">{item.title}</h3>
+            <p style="font-size:0.85rem; color:rgba(232,223,200,0.55); line-height:1.8;">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <div style="background:linear-gradient(135deg, #0d2233, #0a2535); border:1px solid rgba(201,153,58,0.18); padding:4rem; text-align:center; max-width:800px; margin:0 auto;">
+        <p class="eyebrow">Why DenverSings</p>
+        <div class="gold-line gold-line--center"></div>
+        <h2 class="display" style="font-size:clamp(1.8rem,3vw,2.8rem); color:#e8dfc8; margin-bottom:1.5rem;">The Corporate Entertainer Standard</h2>
+        <p style="font-family:'Cormorant Garamond',serif; font-size:1.15rem; font-style:italic; color:rgba(232,223,200,0.55); line-height:1.8; margin-bottom:2rem;">Professional setup. Punctual. Adaptable set lists. No drama. Just a world-class vocal performance that makes your event look exceptional.</p>
+        <div style="display:flex; justify-content:center; gap:3rem; flex-wrap:wrap; margin-bottom:2.5rem;">
+          {["Professional & Punctual", "Adaptable Set Lists", "Full PA System Available", "Corporate References Available"].map(item => (
+            <div style="display:flex; align-items:center; gap:0.5rem;">
+              <div style="width:6px; height:6px; border-radius:50%; background:#e8b84b;"></div>
+              <span style="font-size:0.8rem; font-weight:600; color:rgba(232,223,200,0.7);">{item}</span>
+            </div>
+          ))}
+        </div>
+        <a href="/#booking" class="btn-primary">Request Corporate Quote</a>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</BaseLayout>

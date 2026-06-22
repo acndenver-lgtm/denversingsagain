@@ -1,0 +1,98 @@
+---
+const navLinks = [
+  { label: "Vocal Range", href: "/#vocal-range" },
+  { label: "Watch", href: "/#video" },
+  { label: "Events", href: "/#events" },
+  { label: "About", href: "/#about" },
+  { label: "Reviews", href: "/reviews" },
+  { label: "Corporate", href: "/corporate" },
+];
+---
+
+<nav class="navbar">
+  <div class="container">
+    <div class="navbar__inner">
+      <a href="/" class="navbar__logo">
+        <div class="navbar__logo-badge">
+          <img
+            src="https://denversings-bc2uynzm.manus.space/manus-storage/denver_logo_transparent_28b8dc32.PNG"
+            alt="DenverSings logo"
+            width="44"
+            height="44"
+          />
+        </div>
+        <div>
+          <span class="navbar__logo-text">DenverSings</span>
+          <span class="navbar__logo-sub">SWFL's Vocal Chameleon</span>
+        </div>
+      </a>
+
+      <ul class="navbar__nav">
+        {navLinks.map(link => (
+          <li><a href={link.href}>{link.label}</a></li>
+        ))}
+      </ul>
+
+      <a href="/#booking" class="btn-primary navbar__cta-desktop" style="font-size:0.75rem; padding:0.75rem 1.5rem;">
+        Book Denver
+      </a>
+
+      <button class="navbar__hamburger" id="menu-toggle" aria-label="Open menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="navbar__mobile" id="mobile-menu">
+  <button class="navbar__mobile-close" id="menu-close" aria-label="Close menu">✕</button>
+  {navLinks.map(link => (
+    <a href={link.href} class="mobile-link">{link.label}</a>
+  ))}
+  <a href="/#booking" class="btn-primary" style="margin-top:1rem;">Book Denver</a>
+</div>
+
+<style>
+  .navbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.2rem 0;
+    background: linear-gradient(180deg, rgba(6,13,20,0.97) 0%, rgba(6,13,20,0.85) 100%);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,153,58,0.12);
+  }
+  .navbar__inner { display: flex; align-items: center; justify-content: space-between; }
+  .navbar__logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+  .navbar__logo-badge { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; border: 2px solid #c9993a; flex-shrink: 0; }
+  .navbar__logo-badge img { width: 100%; height: 100%; object-fit: cover; }
+  .navbar__logo-text { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.1rem; color: #e8dfc8; letter-spacing: 0.03em; display: block; }
+  .navbar__logo-sub { font-family: 'Montserrat', sans-serif; font-size: 0.6rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #e8b84b; display: block; margin-top: 1px; }
+  .navbar__nav { display: flex; align-items: center; gap: 2rem; list-style: none; }
+  .navbar__nav a { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(232,223,200,0.7); text-decoration: none; transition: color 0.2s; }
+  .navbar__nav a:hover { color: #e8b84b; }
+  .navbar__hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+  .navbar__hamburger span { display: block; width: 24px; height: 2px; background: #e8dfc8; }
+  .navbar__mobile { display: none; position: fixed; inset: 0; background: rgba(6,13,20,0.98); z-index: 99; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem; }
+  .navbar__mobile.open { display: flex; }
+  .navbar__mobile a { font-size: 1.3rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #e8dfc8; text-decoration: none; font-family: 'Playfair Display', serif; }
+  .navbar__mobile a:hover { color: #e8b84b; }
+  .navbar__mobile-close { position: absolute; top: 1.5rem; right: 1.5rem; font-size: 2rem; color: #e8dfc8; cursor: pointer; background: none; border: none; }
+
+  @media (max-width: 900px) {
+    .navbar__nav, .navbar__cta-desktop { display: none !important; }
+    .navbar__hamburger { display: flex; }
+  }
+</style>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const closeBtn = document.getElementById('menu-close');
+  const menu = document.getElementById('mobile-menu');
+  const mobileLinks = menu?.querySelectorAll('a');
+
+  toggle?.addEventListener('click', () => menu?.classList.add('open'));
+  closeBtn?.addEventListener('click', () => menu?.classList.remove('open'));
+  mobileLinks?.forEach(link => link.addEventListener('click', () => menu?.classList.remove('open')));
+</script>
